@@ -1,4 +1,59 @@
 # AVK Frappé
-Based on Catppuccin for Orca 1.1.0. Select AVK Frappé for both app and terminal.
-Syntax adapted from Catppuccin for VS Code 3.19.0. Haskell-specific and Quarto punctuation overrides omitted for the 16 KiB theme limit. TextMate only.
-Python (.py) uses MagicPython from the local VS Code installation with scope adjustments for Orca. Capitalized mixed-case identifiers approximate type names. Triple-quoted docstrings use documentation comments. This is syntax highlighting only, without language-server type resolution.
+
+Тёмная тема для Orca на основе Catppuccin Frappé. У боковых панелей одинаковый фон `#292C3C`, у терминала — чуть темнее, `#222536`. В комплект входят 16 цветов ANSI и подсветка Python на основе MagicPython.
+
+## Установка
+
+Понадобятся Orca версии 1.4.246 или новее и команда `orca` в терминале. Проверьте версию и установите тему из этого репозитория.
+
+```sh
+orca --version
+orca plugin install https://github.com/avkatlant/avk-frappe
+```
+
+Откройте **Настройки → Внешний вид** в Orca.
+
+1. В разделе **Тема** выберите тёмный режим. Если вы предпочитаете системный режим, тема будет включаться вместе с тёмным оформлением системы.
+2. В поле **Тёмная тема** выберите **AVK Frappé**.
+3. Для **Тёмной темы редактора** выберите **Как тема приложения**.
+4. В разделе **Темы терминала** выберите **AVK Frappé** для тёмного режима терминала.
+
+Если в терминале остались прежние цвета, проверьте его режим отдельно. У приложения и терминала свои настройки темы.
+
+## Как выглядит тема
+
+Оба снимка сделаны в Orca на вымышленном примере Skywatch. Названия станций, показатели и вывод команды придуманы для демонстрации.
+
+### Терминал
+
+![Терминал Orca с прогнозом для трёх станций Skywatch и палитрой из 16 цветов ANSI](docs/terminal.png)
+
+### Редактор Python
+
+![Редактор Orca с классом Station, аннотациями типов, строками и комментариями](docs/editor.png)
+
+Подсветка файлов `.py` использует адаптированную грамматику MagicPython. Она распознаёт имена типов по написанию, поэтому цвета отдельных идентификаторов могут отличаться от семантической подсветки VS Code. Строки документации выделены как комментарии.
+
+## Обновление и удаление
+
+Чтобы получить последнюю версию из GitHub, выполните
+
+```sh
+orca plugin update avkatlant.avk-frappe
+```
+
+Чтобы удалить пакет, сначала выберите другую тему приложения и терминала, затем выполните
+
+```sh
+orca plugin uninstall avkatlant.avk-frappe
+```
+
+## Основа и лицензия
+
+Пакет содержит только данные оформления и грамматику подсветки. Исполняемого кода в нём нет.
+
+- [Catppuccin for Orca](https://github.com/stablyai/orca-plugins/tree/main/plugins/catppuccin-theme) 1.1.0 — основа интерфейса и терминала.
+- [Catppuccin for VS Code](https://github.com/catppuccin/vscode) 3.19.0 — цвета синтаксиса. Из-за ограничения Orca в 16 КиБ на файл темы опущены специальные правила Haskell и часть правил пунктуации Quarto.
+- [MagicPython](https://github.com/MagicStack/MagicPython) и [конфигурация Python в VS Code](https://github.com/microsoft/vscode/tree/main/extensions/python) — основа подсветки Python.
+
+[Лицензия MIT и уведомления об авторских правах](LICENSE)
