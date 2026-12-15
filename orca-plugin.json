@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 2,
+  "id": "avk-frappe",
+  "name": "AVK Frappé",
+  "version": "0.3.12",
+  "description": "AVK Frappé with Python syntax adapted from VS Code MagicPython.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "avk-frappe-dark",
+        "title": "AVK Frappé",
+        "path": "themes/dark.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "avk-frappe-dark",
+        "title": "AVK Frappé",
+        "path": "terminal/dark.json"
+      }
+    ],
+    "syntaxes": [
+      {
+        "id": "python",
+        "title": "Python",
+        "scopeName": "source.python",
+        "path": "syntaxes/python.json",
+        "extensions": [
+          ".py"
+        ],
+        "configuration": "syntaxes/configuration.json"
+      }
+    ]
+  }
+}
